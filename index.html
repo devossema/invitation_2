@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background: #f9f9f7;
+            color: #333;
+        }
+
+        .section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            letter-spacing: 3px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+
+        h3 {
+            font-size: 20px;
+            margin: 15px 0;
+        }
+
+        p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .calendar {
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 300px;
+            margin: auto;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .highlight {
+            background: #c77;
+            color: #fff;
+            border-radius: 50%;
+        }
+
+        .dress-circles {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .c1 {
+            background: #444;
+        }
+
+        .c2 {
+            background: #2f4f2f;
+        }
+
+        .c3 {
+            background: #6b8e23;
+        }
+
+        .c4 {
+            background: #d2b48c;
+        }
+
+        .c5 {
+            background: #ddd;
+        }
+
+        footer {
+            background: #6b8e6b;
+            color: #fff;
+            padding: 50px;
+            text-align: center;
+            font-size: 20px;
+            font-style: italic;
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="section">
+        <h1>WEDDING DAY</h1>
+        <h2>14.09.25</h2>
+        <img src="https://i.pinimg.com/736x/9b/ba/aa/9bbaaa796db578bdd68b28a64030623f.jpg" alt="Фото пары">
+        <h1>АРТЕМ И ДИАНА</h1>
+        <p>мы хотим чтобы Вы вместе с нами разделили радость этого дня</p>
+    </div>
+
+    <div class="section">
+        <h2 style="font-style: italic; font-size:28px;">Сентябрь</h2>
+        <div id="calendar" class="calendar"></div>
+    </div>
+
+    <div class="section">
+        <h2>Место проведения</h2>
+        <p>г. Казань, улица Гаврилова, 32</p>
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.937501907444!2d49.106414!3d55.796289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x41594c2e3d0d9fbb%3A0xb0e94d5c1e9bdfb8!2z0YPQuy4g0JrQvtC70YzRgdC60LDRjywgMzIsINCQ0LvQvNCw0Y8sINCQ0LvQvNCw0Y8g0L7QsdC70LDRgdGC0YDQuNC90YHQutCw0Y8g0L7QsdC70LDRgdGC0YDQvtCy0LDQtdGC0Yw!5e0!3m2!1sru!2skz!4v1694094500000!5m2!1sru!2skz"
+            allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <div class="section">
+        <h2>ДРЕСС-КОД</h2>
+        <p>Мы будем очень рады, если вы учтете наши пожелания и при выборе одежды предпочтете наряды в следующей
+            цветовой гамме:</p>
+        <div class="dress-circles">
+            <div class="circle c1"></div>
+            <div class="circle c2"></div>
+            <div class="circle c3"></div>
+            <div class="circle c4"></div>
+            <div class="circle c5"></div>
+        </div>
+    </div>
+
+    <footer>
+        Мы будем с нетерпением Вас ждать!
+    </footer>
+
+    <script>
+        function generateCalendar(month, year) {
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+            const date = new Date(year, month);
+            const monthName = date.toLocaleString('ru-RU', { month: 'long' });
+            const tbl = document.createElement('table');
+            const header = document.createElement('tr');
+            const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            days.forEach(d => { const th = document.createElement('th'); th.innerText = d; header.appendChild(th); });
+            tbl.appendChild(header);
+            let firstDay = (new Date(year, month)).getDay();
+            if (firstDay === 0) firstDay = 7;
+            let row = document.createElement('tr');
+            for (let i = 1; i < firstDay; i++) { let cell = document.createElement('td'); cell.innerHTML = ''; row.appendChild(cell); }
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            for (let d = 1; d <= daysInMonth; d++) {
+                if (row.children.length === 7) { tbl.appendChild(row); row = document.createElement('tr'); }
+                const cell = document.createElement('td');
+                cell.innerText = d;
+                if (d === 14 && month === 8 && year === 2025) { cell.classList.add('highlight'); }
+                row.appendChild(cell);
+            }
+            tbl.appendChild(row);
+            calendar.appendChild(tbl);
+        }
+        generateCalendar(8, 2025);
+    </script>
+
+</body>
+
+</html>
